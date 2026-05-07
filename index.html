@@ -72,29 +72,58 @@
 
         /* Print Settings for A4 format (Tourmaker Standard) */
         @media print {
-            @page { size: A4; margin: 15mm; }
-            body { background-color: white !important; }
+            @page { size: A4 portrait; margin: 12mm 10mm; }
+            body { background-color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             a[href]:after { content: none !important; }
-            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            .print\:hidden { display: none !important; }
+            #print-area { display: block !important; width: 100%; color: #1e293b; font-family: 'Noto Sans KR', sans-serif; }
             
             /* Table Print Rules */
-            table { table-layout: fixed; width: 100%; word-break: keep-all; }
-            th:nth-child(1), td:nth-child(1) { width: 11%; }
-            th:nth-child(2), td:nth-child(2) { width: 75%; padding-left: 8px !important; padding-right: 8px !important; }
-            th:nth-child(3), td:nth-child(3) { width: 14%; padding-left: 4px !important; padding-right: 4px !important; vertical-align: top; }
+            #print-area table { table-layout: fixed; width: 100%; border-collapse: collapse; border: 2px solid #1e293b; margin-bottom: 10px; word-break: keep-all; }
+            #print-area th { border: 1px solid #1e293b; background-color: #f8fafc !important; padding: 10px; text-align: center; font-weight: 700; font-size: 13.5px; color: #1e293b; }
+            #print-area td { border: 1px solid #1e293b; padding: 12px 14px; vertical-align: top; font-size: 13px; line-height: 1.5; }
+            #print-area tr { page-break-inside: avoid; }
             
-            table tr { page-break-inside: avoid; break-inside: avoid; }
-            #print-area td { line-height: 1.6; padding: 4px !important; }
+            /* 11% : 75% : 14% 비율 완벽 적용 */
+            #print-area th:nth-child(1), #print-area td:nth-child(1) { width: 11%; }
+            #print-area th:nth-child(2), #print-area td:nth-child(2) { width: 75%; }
+            #print-area th:nth-child(3), #print-area td:nth-child(3) { width: 14%; }
             
-            .print-hide { display: none !important; }
-            .print-show { display: block !important; }
+            #print-area .day-divider td { border-top: 2px solid #1e293b !important; }
         }
-
-        /* Survival Phrase Modal Animation */
-        .modal-enter { animation: fadeIn 0.3s ease-out forwards; }
-        .modal-leave { animation: fadeOut 0.3s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        
+        /* Print Area Custom Classes (투어메이커 표준양식 UI 이식) */
+        #print-area .header-print { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 12px; margin-bottom: 20px; }
+        #print-area .header-print img { height: 38px; object-fit: contain; }
+        #print-area .header-print .doc-info { text-align: right; font-size: 12px; color: #475569; }
+        #print-area .title-section-print { text-align: center; margin-bottom: 18px; }
+        #print-area .title-section-print h1 { font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 4px; letter-spacing: -0.5px; font-family: 'Nanum Myeongjo', serif; }
+        #print-area .overview-slim-print { display: flex; justify-content: space-between; background-color: #f8fafc; border: 1px solid #94a3b8; border-radius: 6px; padding: 10px 18px; margin-bottom: 18px; font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-area .overview-slim-print div { display: flex; gap: 8px; }
+        #print-area .overview-slim-print .label { font-weight: 700; color: #004098; }
+        
+        #print-area .col-date { text-align: center; font-weight: 700; background-color: #f8fafc; vertical-align: middle !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        #print-area .time-flow { margin-bottom: 6px; font-weight: 500; font-size: 13px; }
+        #print-area .time-tag { display: inline-block; color: #004098; font-weight: 700; margin-right: 5px; }
+        #print-area .highlight { font-weight: 700; color: #0f172a; }
+        #print-area .desc-list { list-style: none; margin: 6px 0; padding-left: 4px; font-size: 13px; }
+        #print-area .desc-list li { position: relative; padding-left: 12px; margin-bottom: 4px; line-height: 1.5; }
+        #print-area .desc-list li::before { content: '■'; font-size: 8px; position: absolute; left: 0; top: 4px; color: #004098; }
+        #print-area .hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 12px 0 8px 0; }
+        #print-area .hotel-info { font-size: 13px; color: #0f172a; }
+        #print-area .hotel-info i { color: #004098; margin-right: 5px; }
+        
+        #print-area .meal-wrapper { display: flex; flex-direction: column; gap: 12px; justify-content: center; height: 100%; text-align: left; padding-left: 2px; }
+        #print-area .meal-simple { display: flex; align-items: flex-start; font-size: 13px; color: #1e293b; line-height: 1.3; }
+        #print-area .meal-simple strong { color: #004098; margin-right: 4px; width: 18px; flex-shrink: 0; }
+        #print-area .meal-menu { display: flex; flex-direction: column; }
+        #print-area .meal-sub { font-size: 11.5px; margin-top: 1px; color: #475569; }
+        
+        #print-area .remarks-print { font-size: 11.5px; color: #64748b; text-align: right; font-weight: 500; margin-bottom: 15px; margin-top: 8px;}
+        #print-area .footer-box-print { padding-top: 15px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-end; }
+        #print-area .brand-link { font-size: 11px; color: #6c757d; font-weight: 700; }
+        #print-area .manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
+        #print-area .manager-info .names { color: #0f172a; font-weight: 700; font-size: 13px; }
     </style>
 </head>
 <body class="antialiased pb-20 md:pb-0 print:pb-0 print:bg-white">
@@ -838,7 +867,7 @@
                 </div>
                 
                 <p class="text-[12px] md:text-[13px] text-[#6c757d] font-normal mb-8 max-w-2xl mx-auto leading-relaxed text-center">
-                    [System Powered by TOURMAKER] 본 스마트 가이드북은 <strong>정선중학교</strong>의 기획과 투어메이커의 트래블 테크 기술 제휴로 제작되었습니다.
+                    [System Powered by TOURMAKER] 본 스마트 가이드북은 <strong>사북고등학교</strong>의 기획과 투어메이커의 트래블 테크 기술 제휴로 제작되었습니다.
                 </p>
                 <p class="text-[10px] text-slate-400">&copy; 2026 Tourmaker Inc. All rights reserved.</p>
             </div>
@@ -848,112 +877,146 @@
     <!-- ========================================== -->
     <!-- Print-Only Area (A4 Optimized) -->
     <!-- ========================================== -->
-    <div id="print-area" class="hidden print:block w-full bg-white text-black py-4">
-        <h1 class="text-2xl font-black text-center mb-6 pb-4 border-b-2 border-slate-800" style="font-family: 'Nanum Myeongjo', serif;">
-            ■ 정선중학교 대만 역사문화탐방 일정표
-        </h1>
+    <div id="print-area" class="hidden print:block w-full bg-white text-black">
         
-        <div class="flex justify-between items-end mb-4 font-bold text-sm">
-            <div class="text-slate-800">
-                <p>일 정 : 2026.11.03(화) ~ 11.06(금) [3박 4일]</p>
-                <p class="mt-1">인 원 : 115명 (학생 106명, 교사 8명, 인솔 1명)</p>
+        <div class="header-print">
+            <div class="logo">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고">
             </div>
-            <div class="text-right text-slate-800">
-                <p>투어메이커 비상연락망</p>
-                <p class="mt-1">이재명 대표 (010-9443-7881)</p>
+            <div class="doc-info">
+                문서번호: TM-260526-SB
             </div>
         </div>
 
-        <table class="w-full border-collapse border-2 border-slate-800 text-sm">
+        <div class="title-section-print">
+            <h1>[사북고등학교] 대만 3박 4일 역사문화탐방 일정표</h1>
+        </div>
+
+        <div class="overview-slim-print">
+            <div><span class="label">행사기간</span> 2026. 05. 26 (화) ~ 05. 29 (금)</div>
+            <div><span class="label">행사인원</span> 100명 (학생 및 인솔교사)</div>
+            <div><span class="label">이용항공</span> 대한항공 (KE)</div>
+        </div>
+
+        <table>
             <thead>
-                <tr class="bg-slate-100 text-slate-800">
-                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">일차</th>
-                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">상세 일정</th>
-                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">식사</th>
+                <tr>
+                    <th>일자</th>
+                    <th>상세 탐방 일정 및 동선 점검</th>
+                    <th>식사</th>
                 </tr>
             </thead>
             <tbody>
                 <!-- Day 1 -->
-                <tr>
-                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">1일차<br><span class="text-xs font-normal">(11.03)</span></td>
-                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
-                        <strong style="color: #004098">인천공항 출발 (OZ713 13:40) ✈️ 타오위안 도착 (15:45)</strong><br>
-                        ■ <strong>가이드 미팅 및 시내 이동</strong><br>
-                        ■ <strong>101 타워 전망대</strong> : 대만 최고의 랜드마크에서 타이베이 전경 조망<br>
-                        ■ <strong>라오허제 야시장</strong> : 대만의 분위기를 제대로 느낄 수 있는 대표 야시장 탐방<br>
-                        ■ 호텔 투숙 및 휴식 (이더 호텔 예정)
+                <tr class="day-divider">
+                    <td class="col-date"><strong>1일차</strong><br>5/26 (화)</td>
+                    <td>
+                        <div class="time-flow"><span class="time-tag">04:00</span> 사북 집결 및 인천공항으로 이동</div>
+                        <div class="time-flow"><span class="time-tag">10:30</span> 인천 국제공항 T2 출발 (KE2021)</div>
+                        <div class="time-flow"><span class="time-tag">12:10</span> 대만 타오위안 국제공항 도착 및 미팅</div>
+                        <ul class="desc-list">
+                            <li>세계 4대 박물관 중국의 보물창고 <span class="highlight">국립고궁박물관</span> 관람</li>
+                            <li>근위병 교대식을 볼 수 있는 <span class="highlight">충렬사</span> 탐방</li>
+                            <li>대만에서 가장 높은 랜드마크 <span class="highlight">101타워 전망대</span> 등정 및 시내 조망</li>
+                            <li>일정 종료 후 호텔 투숙 및 휴식</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>알로프트 타이베이 베이터우 (4성급)</strong></div>
                     </td>
-                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
-                        <div class="flex flex-col gap-1">
-                            <span>[조] 불포함</span>
-                            <span>[중] 기내식</span>
-                            <span>[석] 금품딤섬</span>
+                    <td>
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">불포함</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">우육면<span class="meal-sub">(시티스윗)</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">샤브샤브<span class="meal-sub">(타카오)</span></div></div>
                         </div>
                     </td>
                 </tr>
+
                 <!-- Day 2 -->
-                <tr>
-                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">2일차<br><span class="text-xs font-normal">(11.04)</span></td>
-                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
-                        ■ <strong>국립고궁박물관</strong> : 세계 4대 박물관, 중국의 보물창고 관람<br>
-                        ■ <strong>화산 1914 창의문화원구</strong> : 옛 양조장을 개조한 감각적 문화 체험 공간<br>
-                        ■ 단수이 이동 (약 40분 소요)<br>
-                        ■ <strong>홍마오청</strong> : 열강의 조계 시절 공관이었던 유럽 건축물<br>
-                        ■ <strong>단수이 거리 & 강변공원</strong> : 대왕카스테라/버블티 원조 거리 및 아름다운 항구 산책<br>
-                        ■ 타이베이 귀환 후 석식 및 호텔 휴식
+                <tr class="day-divider">
+                    <td class="col-date"><strong>2일차</strong><br>5/27 (수)</td>
+                    <td>
+                        <div class="time-flow"><span class="time-tag">전일</span> 호텔 조식 후 가이드 미팅</div>
+                        <ul class="desc-list">
+                            <li>[전용차량] 신베이시 투청구로 이동</li>
+                            <li>교토의 정취를 재현한 <span class="highlight">수신방 문화관</span> 견학 및 펑리수 만들기 DIY 체험</li>
+                            <li>낭만의 항구도시 단수이로 이동</li>
+                            <li>열강의 조계시절 공관이었던 유럽 건축물 <span class="highlight">홍마오청 / 진리대학</span> 탐방</li>
+                            <li>대왕카스테라, 버블티 원조 <span class="highlight">단수이 라오제(옛거리)</span> 먹거리 체험</li>
+                            <li>단수이 강변의 여유를 즐기는 <span class="highlight">전통 유람선</span> 탑승</li>
+                            <li>일정 종료 후 호텔 투숙 및 휴식</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>알로프트 타이베이 베이터우 (4성급)</strong></div>
                     </td>
-                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
-                        <div class="flex flex-col gap-1">
-                            <span>[조] 호텔식</span>
-                            <span>[중] 현지식</span>
-                            <span>[석] 한식</span>
+                    <td>
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">현지식<span class="meal-sub">(하이옌)</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">현지식<span class="meal-sub">(몽골리안BBQ)</span></div></div>
                         </div>
                     </td>
                 </tr>
+
                 <!-- Day 3 -->
-                <tr>
-                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">3일차<br><span class="text-xs font-normal">(11.05)</span></td>
-                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
-                        ■ <strong>야류(예류) 국립해양 지질공원</strong> : 풍화와 침식이 만들어낸 경이로운 자연 경관<br>
-                        ■ <strong>지우펀</strong> : 각종 영화와 드라마의 배경지로 유명한 홍등 거리<br>
-                        ■ <strong>스펀 기차마을</strong> : 명물 천등 소원 날리기 체험 (4인 1개 제공)<br>
-                        ■ <strong>서문정거리 (시먼딩)</strong> : 대만의 명동이라 불리는 젊음의 거리 탐방<br>
-                        ■ 석식 후 호텔 휴식
+                <tr class="day-divider">
+                    <td class="col-date"><strong>3일차</strong><br>5/28 (목)</td>
+                    <td>
+                        <div class="time-flow"><span class="time-tag">전일</span> 호텔 조식 후 가이드 미팅</div>
+                        <ul class="desc-list">
+                            <li>풍화와 침식이 만들어낸 자연경관 <span class="highlight">예류 국립해양 지질공원</span> 탐방</li>
+                            <li>기차가 지나는 마을, <span class="highlight">스펀 천등 소원날리기</span> (4인 1개 기준 안전 진행)</li>
+                            <li>각종 영화와 애니메이션 배경지로 유명한 <span class="highlight">지우펀</span> 탐방</li>
+                            <li>타이베이 최대 규모의 야시장인 <span class="highlight">스린 야시장</span> 조별 문화 및 먹거리 체험</li>
+                            <li>일정 종료 후 호텔 귀환 및 휴식</li>
+                        </ul>
+                        <hr class="hotel-divider">
+                        <div class="hotel-info"><i class="fa-solid fa-bed"></i> <strong>알로프트 타이베이 베이터우 (4성급)</strong></div>
                     </td>
-                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
-                        <div class="flex flex-col gap-1">
-                            <span>[조] 호텔식</span>
-                            <span>[중] 현지식</span>
-                            <span>[석] 삼겹살<br> <span class="text-[10px] text-slate-500">(무제한)</span></span>
+                    <td>
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">현지식<span class="meal-sub">(지우펀식락)</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">무제한고기<span class="meal-sub">(한시대)</span></div></div>
                         </div>
                     </td>
                 </tr>
+
                 <!-- Day 4 -->
-                <tr>
-                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">4일차<br><span class="text-xs font-normal">(11.06)</span></td>
-                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
-                        ■ 호텔 조식 후 공항으로 이동 및 국제선 탑승 수속<br>
-                        <strong style="color: #004098">타오위안 출발 (OZ712 12:55) ✈️ 인천공항 도착 (16:30)</strong><br>
-                        ■ 전용버스로 학교 복귀 후 해산
+                <tr class="day-divider">
+                    <td class="col-date"><strong>4일차</strong><br>5/29 (금)</td>
+                    <td>
+                        <div class="time-flow"><span class="time-tag">전일</span> 호텔 조식 후 체크아웃</div>
+                        <ul class="desc-list">
+                            <li>장제스 총통의 아름다운 개인 사저 <span class="highlight">스린 관저</span> 및 정원 산책</li>
+                            <li>모든 탐방 일정 종료 후 타오위안 공항으로 이동 및 수속</li>
+                        </ul>
+                        <div class="time-flow" style="margin-top: 10px;"><span class="time-tag">13:20</span> 타오위안 국제공항 출발 (KE2022)</div>
+                        <div class="time-flow"><span class="time-tag">16:50</span> 인천 국제공항 T2 도착 후 전용버스로 사북 복귀 및 해산</div>
                     </td>
-                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
-                        <div class="flex flex-col gap-1">
-                            <span>[조] 호텔식</span>
-                            <span>[중] 기내식</span>
-                            <span>[석] 불포함</span>
+                    <td>
+                        <div class="meal-wrapper">
+                            <div class="meal-simple"><strong>조:</strong><div class="meal-menu">호텔식</div></div>
+                            <div class="meal-simple"><strong>중:</strong><div class="meal-menu">불포함<span class="meal-sub">(기내식 대체)</span></div></div>
+                            <div class="meal-simple"><strong>석:</strong><div class="meal-menu">불포함</div></div>
                         </div>
                     </td>
                 </tr>
             </tbody>
         </table>
-        
-        <div class="mt-4 text-xs text-right text-slate-600">
-            ※ 상기 일정은 항공기 연발착 및 현지 사정, 기상 상황 등에 따라 다소 변경될 수 있습니다.
+
+        <div class="remarks-print">
+            ※ 상기 일정은 항공기 연발착 및 현지 사정, 기상 상황 등에 따라 다소 변경될 수 있습니다.<br>
+            ※ 알로프트 베이터우 (Aloft Taipei Beitou) 4성급 호텔 투숙 (2인 1실 기준)
         </div>
-        
-        <div class="mt-12 flex justify-end">
-            <span class="text-slate-800 font-bold text-sm">[System Powered by TOURMAKER]</span>
+
+        <div class="footer-box-print">
+            <span class="brand-link">[System Powered by TOURMAKER]</span>
+            <div class="manager-info">
+                <div class="names">투어메이커 비상연락망 : 이재명 대표 (010-9443-7881)</div>
+            </div>
         </div>
+
     </div>
 
     <!-- 모달: 서바이벌 회화 -->
