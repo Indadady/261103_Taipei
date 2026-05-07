@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <!-- 🚨 Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[정선중] 대만 역사문화탐방 4일 - 스마트 가이드</title>
+    
+    <!-- SEO & Open Graph -->
+    <meta name="description" content="2026 정선중학교 대만 3박 4일 역사문화탐방 공식 스마트 가이드북">
+    <meta property="og:title" content="[정선중] 🇹🇼 대만 역사문화탐방 가이드북">
+    <meta property="og:description" content="학부모님과 학생들에게 공유드리는 상세 일정 및 교육 프로그램 안내입니다.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1470004914212-05527e49370b?q=80&w=1920&auto=format&fit=crop">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Leaflet CSS (Map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .hero-bg { 
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1470004914212-05527e49370b?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+        @media (max-width: 768px){ .hero-bg { background-attachment: scroll; } }
+        #map { height: 500px; width: 100%; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); z-index: 10; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        section { scroll-margin-top: 80px; }
+        
+        /* Map Customization - PopIn Animation Rule Applied */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            70% { transform: scale(1.2) translateY(0); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .custom-icon div {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            opacity: 0; /* JS에서 애니메이션 적용 전 숨김 */
+        }
+        .custom-icon div:hover {
+            transform: scale(1.1) !important;
+            z-index: 100;
+        }
+        
+        /* Timeline dot */
+        .timeline-dot {
+            position: absolute;
+            left: -25px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--tw-ring-color);
+            background-color: var(--tw-bg-color);
+        }
+
+        /* Print Settings for A4 format (Tourmaker Standard) */
+        @media print {
+            @page { size: A4; margin: 15mm; }
+            body { background-color: white !important; }
+            a[href]:after { content: none !important; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            
+            /* Table Print Rules */
+            table { table-layout: fixed; width: 100%; word-break: keep-all; }
+            th:nth-child(1), td:nth-child(1) { width: 11%; }
+            th:nth-child(2), td:nth-child(2) { width: 75%; padding-left: 8px !important; padding-right: 8px !important; }
+            th:nth-child(3), td:nth-child(3) { width: 14%; padding-left: 4px !important; padding-right: 4px !important; vertical-align: top; }
+            
+            table tr { page-break-inside: avoid; break-inside: avoid; }
+            #print-area td { line-height: 1.6; padding: 4px !important; }
+            
+            .print-hide { display: none !important; }
+            .print-show { display: block !important; }
+        }
+
+        /* Survival Phrase Modal Animation */
+        .modal-enter { animation: fadeIn 0.3s ease-out forwards; }
+        .modal-leave { animation: fadeOut 0.3s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 print:pb-0 print:bg-white">
+
+    <!-- Screen Content Wrapper (Hidden on Print) -->
+    <div class="print:hidden">
+        
+        <!-- Header (Sticky Navigation) -->
+        <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50 transition-all duration-300">
+            <nav class="container mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="http://tourmaker.kr" target="_blank">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker" class="h-8">
+                    </a>
+                    <span id="d-day-badge" class="hidden text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm"></span>
+                </div>
+                
+                <!-- Desktop & Mobile Scrollable Menu -->
+                <div class="flex-1 overflow-x-auto no-scrollbar ml-4 md:ml-8">
+                    <div class="flex items-center space-x-1 md:space-x-6 whitespace-nowrap pr-4">
+                        <a href="#home" class="px-3 py-2 text-sm font-bold text-slate-600 hover:text-amber-600 hover:bg-slate-50 rounded-lg transition-colors">홈</a>
+                        <a href="#highlights" class="px-3 py-2 text-sm font-bold text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors"><i class="fa-solid fa-star mr-1"></i>핵심포인트</a>
+                        <a href="#flight" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-amber-600 hover:bg-slate-50 rounded-lg transition-colors">항공/공항</a>
+                        <a href="#map-section" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-amber-600 hover:bg-slate-50 rounded-lg transition-colors">여행동선</a>
+                        <a href="#schedule" class="px-3 py-2 text-sm font-bold text-amber-600 hover:bg-slate-50 rounded-lg transition-colors"><i class="fa-solid fa-calendar-check mr-1"></i>상세일정</a>
+                        <a href="#hotel" class="px-3 py-2 text-sm font-bold text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-lg transition-colors"><i class="fa-solid fa-bed mr-1"></i>숙소정보</a>
+                        <a href="#contact" class="px-3 py-2 text-sm font-bold text-red-600 hover:text-red-800 hover:bg-red-50 rounded-lg transition-colors"><i class="fa-solid fa-headset mr-1"></i>비상연락망</a>
+                        <a href="#video" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-amber-600 hover:bg-slate-50 rounded-lg transition-colors">영상자료</a>
+                        <a href="#smart-info" class="px-3 py-2 text-sm font-medium text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-lg transition-colors">스마트정보</a>
+                        <a href="#survival" class="px-3 py-2 text-sm font-medium text-pink-600 hover:text-pink-800 hover:bg-pink-50 rounded-lg transition-colors"><i class="fa-solid fa-language mr-1"></i>서바이벌 회화</a>
+                        <a href="#check" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-amber-600 hover:bg-slate-50 rounded-lg transition-colors">준비물</a>
+                    </div>
+                </div>
+
+                <button onclick="shareLink()" class="shrink-0 p-2 text-slate-500 hover:text-amber-600 ml-2" title="일정표 공유하기"><i class="fa-solid fa-share-nodes text-xl"></i></button>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <section id="home" class="hero-bg min-h-[60vh] flex items-center justify-center text-center px-4">
+            <div class="animate-fade-in-up text-white w-full max-w-4xl" id="hero-content">
+                <span class="bg-amber-600/90 px-6 py-2 rounded-full text-lg md:text-xl font-bold mb-6 inline-block border border-white/20 shadow-lg tracking-wide">정선중학교 해외문화탐방</span>
+                <h1 id="hero-title" class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg font-[Nanum Myeongjo]">타이베이의 낭만,<br><span class="text-yellow-400 font-bold">문화와 역사 속으로</span></h1>
+                <p id="hero-date" class="text-lg md:text-xl text-slate-100 font-medium tracking-wide bg-black/30 inline-block px-4 py-1 rounded-lg mt-2">2026.11.03(화) ~ 11.06(금) | 3박 4일</p>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section id="highlights" class="py-12 bg-white -mt-8 rounded-t-3xl relative z-10 shadow-[0_-5px_20px_rgba(0,0,0,0.1)]">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-amber-600 font-black tracking-widest text-xs uppercase">SPECIAL POINTS</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">정선중학교만을 위한<br class="md:hidden"/> 3가지 핵심 포인트</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🏛️</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">역사와 예술의 융합</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            세계 4대 박물관인 <span class="text-teal-600 font-bold">국립고궁박물관</span>에서 중국 5천년의 숨결을 느끼고, 양조장을 개조한 감각적인 <span class="text-teal-600 font-bold">화산 1914</span>에서 대만의 현대 문화를 체험합니다.
+                        </p>
+                        <span class="inline-block bg-teal-600 text-white text-xs px-2 py-1 rounded font-bold">과거와 현재의 조우</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🏮</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">소원 기원과 자연의 경이</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            센과 치히로의 모티브가 된 <span class="text-blue-600 font-bold">지우펀</span>, 기찻길에서 소원을 비는 <span class="text-blue-600 font-bold">스펀 천등</span> 날리기, 그리고 자연이 조각한 기암괴석 <span class="text-blue-600 font-bold">예류 지질공원</span>을 탐방합니다.
+                        </p>
+                        <span class="inline-block bg-blue-600 text-white text-xs px-2 py-1 rounded font-bold">감성 대만 필수 코스</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mb-4 text-3xl">🌃</div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">타이베이의 화려한 밤</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            대만의 랜드마크인 <span class="text-amber-600 font-bold">101 타워 전망대</span>에서 시내 전경을 조망하고, 생동감 넘치는 <span class="text-amber-600 font-bold">라오허제 야시장</span>과 서문정거리에서 현지 문화를 온몸으로 느낍니다.
+                        </p>
+                        <span class="inline-block bg-amber-500 text-white text-xs px-2 py-1 rounded font-bold">화려한 시티 투어</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flight & Airport Guide -->
+        <section id="flight" class="py-12 bg-slate-50 border-t border-slate-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <span class="text-blue-600 font-black tracking-widest text-xs uppercase">FLIGHT & AIRPORT</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">항공 스케줄 및 공항 안내</h2>
+                </div>
+
+                <div class="max-w-4xl mx-auto mb-10">
+                    <div class="bg-white rounded-2xl border border-blue-100 shadow-md p-6">
+                        <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                            <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 w-full md:w-1/2 text-center">
+                                <span class="text-xs bg-blue-600 text-white px-3 py-1 rounded-full font-bold mb-3 inline-block">출국 11.03(화)</span>
+                                <p class="font-black text-xl text-slate-800 mb-1">아시아나항공 OZ713</p>
+                                <p class="text-slate-600 font-medium text-lg">인천 13:40 <i class="fa-solid fa-plane text-blue-400 mx-2"></i> 타오위안 15:45</p>
+                            </div>
+                            <div class="bg-red-50 border border-red-100 rounded-xl p-5 w-full md:w-1/2 text-center">
+                                <span class="text-xs bg-red-600 text-white px-3 py-1 rounded-full font-bold mb-3 inline-block">귀국 11.06(금)</span>
+                                <p class="font-black text-xl text-slate-800 mb-1">아시아나항공 OZ712</p>
+                                <p class="text-slate-600 font-medium text-lg">타오위안 12:55 <i class="fa-solid fa-plane text-red-400 mx-2"></i> 인천 16:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit Taiwan Web (e-Gate) Section -->
+        <section id="visit-taiwan" class="py-12 bg-teal-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto text-center mb-8">
+                    <span class="inline-block bg-teal-600 text-white text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">대만 입국 준비</span>
+                    <h2 class="text-3xl font-bold text-slate-800">온라인 입국신고서 (Arrival Card)</h2>
+                    <p class="text-slate-600 mt-2">사전 등록을 통해 기내에서 종이 신고서를 작성할 필요 없이 <span class="text-teal-600 font-bold">빠른 입국</span>이 가능합니다.</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-teal-100 overflow-hidden">
+                    <div class="grid md:grid-cols-2">
+                        <div class="p-8 flex flex-col justify-center items-start">
+                            <h3 class="text-xl font-bold text-slate-800 mb-4">📱 스마트한 대만 입국 방법</h3>
+                            <ol class="space-y-4 text-sm text-slate-600 mb-8 text-left w-full">
+                                <li class="flex gap-3 items-start">
+                                    <span class="bg-teal-100 text-teal-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0">1</span>
+                                    <span>출국 전 대만 이민서 공식 홈페이지에 접속합니다.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <span class="bg-teal-100 text-teal-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0">2</span>
+                                    <span>여권 정보, 비행기 편명(OZ713), 투숙 호텔을 영문으로 입력합니다.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <span class="bg-teal-100 text-teal-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0">3</span>
+                                    <span>제출 완료 후 현지 공항에서 여권만 제시하면 입국 심사가 진행됩니다.</span>
+                                </li>
+                            </ol>
+                            <a href="https://niaspeedy.immigration.gov.tw/webacard/" target="_blank" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-xl text-center shadow-md transition-colors flex items-center justify-center gap-2">
+                                온라인 입국신고서 작성하기 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <div class="bg-teal-50 p-8 flex items-center justify-center border-l border-teal-100">
+                            <div class="text-center">
+                                <div class="bg-white p-4 rounded-xl shadow-sm inline-block mb-4 relative">
+                                    <i class="fa-solid fa-laptop-file text-8xl text-slate-800"></i>
+                                    <div class="absolute -top-2 -right-2 bg-teal-600 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-bounce">온라인</div>
+                                </div>
+                                <p class="text-xs text-slate-500 font-medium">원활한 수속을 위해 학교 안내에 따라<br>가정에서 미리 등록을 권장합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section id="map-section" class="py-12 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800 tracking-tight">한눈에 보는 대만 여정</h2>
+                    <p class="text-slate-500 mt-2">일자별 버튼을 클릭하여 그 날의 식당과 주요 동선을 상세히 확인해 보세요.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2 mb-6 px-2" id="map-controls">
+                    <button onclick="changeMapRoute('all')" class="map-btn active px-5 py-2 rounded-full border border-slate-300 bg-slate-800 text-white text-sm font-bold transition shadow-md">전체 여정</button>
+                    <button onclick="changeMapRoute('day1')" class="map-btn px-5 py-2 rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 text-sm font-bold transition">1일차</button>
+                    <button onclick="changeMapRoute('day2')" class="map-btn px-5 py-2 rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 text-sm font-bold transition">2일차</button>
+                    <button onclick="changeMapRoute('day3')" class="map-btn px-5 py-2 rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 text-sm font-bold transition">3일차</button>
+                    <button onclick="changeMapRoute('day4')" class="map-btn px-5 py-2 rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 text-sm font-bold transition">4일차</button>
+                </div>
+
+                <div class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white relative">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Schedule -->
+        <section id="schedule" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-10 relative">
+                        <span class="inline-block bg-amber-100 text-amber-800 text-xs px-3 py-1 rounded-full font-bold shadow-sm mb-3">EDUCATION & TOUR</span>
+                        <h2 class="text-3xl font-bold text-slate-800">일자별 상세 교육 일정</h2>
+                        
+                        <button onclick="window.print()" class="mt-6 md:mt-0 md:absolute md:right-0 md:top-1/2 md:-translate-y-1/2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold py-2.5 px-5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mx-auto md:mx-0 active:scale-95">
+                            <i class="fa-solid fa-print"></i> 일정표 인쇄하기
+                        </button>
+                    </div>
+
+                    <div class="flex overflow-x-auto no-scrollbar gap-2 mb-8 justify-start md:justify-center px-2">
+                        <button class="tab-btn-schedule active shrink-0 px-6 py-3 rounded-2xl border-2 border-amber-600 bg-amber-600 text-white font-bold text-sm transition shadow-md" onclick="openScheduleTab(event, 'day1'); changeMapRoute('day1')">1일차 (11.03)</button>
+                        <button class="tab-btn-schedule shrink-0 px-6 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm transition hover:bg-slate-50" onclick="openScheduleTab(event, 'day2'); changeMapRoute('day2')">2일차 (11.04)</button>
+                        <button class="tab-btn-schedule shrink-0 px-6 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm transition hover:bg-slate-50" onclick="openScheduleTab(event, 'day3'); changeMapRoute('day3')">3일차 (11.05)</button>
+                        <button class="tab-btn-schedule shrink-0 px-6 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm transition hover:bg-slate-50" onclick="openScheduleTab(event, 'day4'); changeMapRoute('day4')">4일차 (11.06)</button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                        
+                        <!-- Day 1 -->
+                        <div id="sched-day1" class="tab-content-schedule animate-fade-in-up p-6 md:p-10">
+                            <div class="flex items-center gap-4 mb-8 border-b pb-6">
+                                <span class="text-4xl bg-amber-100 p-4 rounded-2xl">🛫</span>
+                                <div>
+                                    <h3 class="font-bold text-2xl text-slate-800">새로운 세상으로의 첫걸음</h3>
+                                    <p class="text-amber-600 font-medium text-sm mt-1"><i class="fa-solid fa-map-location-dot"></i> 인천 → 타오위안 → 101타워 → 금품딤섬 → 라오허제 야시장</p>
+                                </div>
+                            </div>
+
+                            <div class="relative border-l-2 border-slate-200 ml-4 pl-8 space-y-8">
+                                <div class="relative">
+                                    <div class="timeline-dot bg-amber-600 ring-amber-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">✈️ 13:40 인천 출발 / 15:45 타오위안 도착</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                        아시아나항공(OZ713) 탑승. 공항 도착 후 현지 가이드와 미팅하여 전용차량에 탑승합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-blue-500 ring-blue-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏙️ 101 타워 전망대</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        대만에서 가장 높은 빌딩이자 타이베이의 상징인 101타워 전망대에 올라, 아름다운 타이베이 시내 전경을 한눈에 조망합니다. 지진을 견디는 거대한 댐퍼(Damper)의 원리도 학습합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-orange-500 ring-orange-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🥟 금품딤섬 (석식)</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        대만을 대표하는 미식 중 하나인 정통 딤섬(금품딤섬)으로 든든한 저녁 식사를 즐깁니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-red-500 ring-red-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🌙 라오허제 야시장</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        대만의 활기찬 밤의 문화를 제대로 느낄 수 있는 라오허제 야시장을 방문하여 현지의 다채로운 먹거리와 문화를 체험합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-slate-400 ring-slate-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏨 호텔 투숙 및 휴식</h4>
+                                    <p class="text-slate-500 text-sm mt-2">이더 / 주도 (4성급) 또는 동급 호텔 체크인 후 휴식</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 -->
+                        <div id="sched-day2" class="tab-content-schedule hidden animate-fade-in-up p-6 md:p-10">
+                            <div class="flex items-center gap-4 mb-8 border-b pb-6">
+                                <span class="text-4xl bg-teal-100 p-4 rounded-2xl">🏛️</span>
+                                <div>
+                                    <h3 class="font-bold text-2xl text-slate-800">중화 5천년 역사와 서구 문화의 만남</h3>
+                                    <p class="text-teal-600 font-medium text-sm mt-1"><i class="fa-solid fa-map-location-dot"></i> 고궁박물관 → 화산1914 → 단수이(홍마오청, 강변공원)</p>
+                                </div>
+                            </div>
+
+                            <div class="relative border-l-2 border-slate-200 ml-4 pl-8 space-y-8">
+                                <div class="relative">
+                                    <div class="timeline-dot bg-teal-500 ring-teal-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏺 국립고궁박물관</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        세계 4대 박물관이자 중국 역대 왕조의 보물창고인 고궁박물관을 관람합니다. 역사의 숨결이 담긴 방대한 유물들을 통해 중화 5천년의 역사를 배웁니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-pink-500 ring-pink-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🎨 화산 1914 창의문화원구</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        과거 양조장으로 쓰이던 공간을 개조하여 만든 감각적이고 트렌디한 문화 체험 공간입니다. 대만의 젊은 예술가들의 공방과 전시를 둘러봅니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-red-600 ring-red-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏰 홍마오청 (단수이)</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        단수이로 이동(약 40분)하여 열강의 조계 시절 공관이었던 유럽풍의 붉은 벽돌 건축물 '홍마오청'을 거닐며 대만의 근대 식민 역사를 둘러봅니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-blue-500 ring-blue-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🌅 단수이 옛거리 & 강변공원</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        대왕카스테라, 버블티의 원조인 단수이 거리(라오제)를 탐방하고, 석양이 아름다운 항구 지역의 강변공원에서 여유로운 낭만을 만끽합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-slate-400 ring-slate-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏨 한식 석식 후 호텔 귀환</h4>
+                                    <p class="text-slate-500 text-sm mt-2">타이베이 시내로 귀환하여 든든한 한식으로 저녁 식사 후 휴식</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Day 3 -->
+                        <div id="sched-day3" class="tab-content-schedule hidden animate-fade-in-up p-6 md:p-10">
+                            <div class="flex items-center gap-4 mb-6 border-b pb-6">
+                                <span class="text-4xl bg-amber-100 p-4 rounded-2xl">🏮</span>
+                                <div>
+                                    <h3 class="font-bold text-2xl text-slate-800">자연의 신비와 소원 기원 (예스지)</h3>
+                                    <p class="text-amber-600 font-medium text-sm mt-1"><i class="fa-solid fa-map-location-dot"></i> 예류 지질공원 → 지우펀 → 스펀 → 서문정거리</p>
+                                </div>
+                            </div>
+
+                            <div class="relative border-l-2 border-slate-200 ml-4 pl-8 space-y-8">
+                                <div class="relative">
+                                    <div class="timeline-dot bg-teal-600 ring-teal-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🗿 예류 국립해양 지질공원</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        오랜 세월 해풍과 파도에 깎여 풍화와 침식이 만들어낸 독특한 기암괴석들이 모여 있는 곳입니다. '여왕머리 바위' 등 경이로운 자연 경관을 관찰합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-amber-600 ring-amber-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏮 지우펀</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        각종 영화와 드라마의 배경지로 유명하며, 특히 애니메이션 '센과 치히로의 행방불명'의 모티브가 된 골목길입니다. 홍등이 수놓인 아름다운 풍경을 배경으로 추억을 남깁니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-red-500 ring-red-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🙏 스펀 기차마을 천등 날리기</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        기차가 지나가는 낭만적인 철길 위에서, 4인 1조로 커다란 천등에 학업, 건강, 우정 등의 소원을 직접 적고 하늘 높이 날려 보내는 특별한 체험을 합니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-blue-800 ring-blue-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🛍️ 서문정거리 (시먼딩)</h4>
+                                    <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                                        '대만의 명동'이라 불리는 서문정거리에서 대만의 젊은 유행과 트렌드를 구경하며 자유로운 탐방 시간을 갖습니다.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="timeline-dot bg-slate-400 ring-slate-100"></div>
+                                    <h4 class="font-bold text-lg text-slate-800">🏨 무제한 삼겹살 석식 후 휴식</h4>
+                                    <p class="text-slate-500 text-sm mt-2">푸짐한 무제한 삼겹살로 저녁 식사 후 호텔 귀환 및 휴식</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Day 4 -->
+                        <div id="sched-day4" class="tab-content-schedule hidden animate-fade-in-up p-6 md:p-10 text-center">
+                            <div class="flex items-center gap-4 mb-8 border-b pb-6 justify-center">
+                                <span class="text-4xl bg-green-100 p-4 rounded-2xl">🇰🇷</span>
+                                <div class="text-left">
+                                    <h3 class="font-bold text-2xl text-slate-800">아쉬움을 뒤로하고, 안전한 귀국길</h3>
+                                    <p class="text-green-600 font-medium text-sm mt-1"><i class="fa-solid fa-plane"></i> 타이베이 타오위안 → 인천</p>
+                                </div>
+                            </div>
+                            
+                            <p class="text-slate-600 mb-8 leading-relaxed text-lg">
+                                3박 4일간 넓은 세상에서 호연지기를 기른 정선중학교 학생들.<br>
+                                이 특별한 경험이 미래를 향한 소중한 자양분이 되기를 바랍니다.
+                            </p>
+                            
+                            <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 inline-block text-left max-w-md w-full shadow-sm">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-700 shadow-sm"><i class="fa-solid fa-hotel"></i></div>
+                                    <div>
+                                        <p class="text-xl font-bold text-slate-800">오전</p>
+                                        <p class="text-sm text-slate-500">호텔 조식 후 공항으로 이동 및 수속</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 shadow-sm"><i class="fa-solid fa-plane-departure"></i></div>
+                                    <div>
+                                        <p class="text-xl font-bold text-slate-800">12:55</p>
+                                        <p class="text-sm text-slate-500">타오위안 공항 출발 (아시아나항공 OZ712)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 shadow-sm"><i class="fa-solid fa-house-chimney"></i></div>
+                                    <div>
+                                        <p class="text-xl font-bold text-slate-800">16:30 이후</p>
+                                        <p class="text-sm text-slate-500">인천공항 도착 및 전용버스로 학교 복귀/해산</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hotel Information Section -->
+        <section id="hotel" class="py-16 bg-white border-t border-slate-200">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-indigo-600 font-black tracking-widest text-xs uppercase">ACCOMMODATION</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">예정 숙소 안내</h2>
+                    <p class="text-sm text-slate-500 mt-2">정선중 학생들의 안전하고 쾌적한 휴식을 책임질 타이베이 호텔입니다.</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100 relative group bg-slate-100 h-64 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop" alt="호텔 로비 및 외관" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded">호텔 라운지/외관 (예시)</div>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-100 relative group bg-slate-100 h-48 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=800&auto=format&fit=crop" alt="객실 인테리어" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-sm text-white text-xs px-2 py-1 rounded">객실 인테리어 (예시)</div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex flex-col h-full justify-start">
+                        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl mb-6">
+                            <h3 class="font-bold text-indigo-900 text-lg">이더 / 주도 호텔 또는 동급 (4성급)</h3>
+                            <p class="text-sm text-indigo-700 mt-1">※ 안전하고 깔끔하게 관리되는 타이베이 시내 4성급 호텔이 배정됩니다.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <p class="text-xs font-bold text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-location-dot text-indigo-500"></i> 위치 및 환경</p>
+                                <p class="text-sm text-slate-700 font-medium">관광 명소와의 접근성이 뛰어나며, 주변 환경이 안전한 곳으로 엄선합니다.</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <p class="text-xs font-bold text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-bed text-indigo-500"></i> 객실 타입</p>
+                                <p class="text-sm text-slate-700 font-medium">학생 2인 1실 배정 (깔끔하고 쾌적한 트윈베드 기준)</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 md:col-span-2">
+                                <p class="text-xs font-bold text-slate-400 mb-1 flex items-center gap-1"><i class="fa-solid fa-shield-halved text-indigo-500"></i> 부대 시설 및 특징</p>
+                                <p class="text-sm text-slate-700 font-medium leading-relaxed">
+                                    무료 Wi-Fi 제공 및 조식 레스토랑 구비. 학생 단체 투숙 경험이 많은 호텔로 철저한 위생 관리와 보안 시스템을 갖추고 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Contact & Safety Protocol -->
+        <section id="contact" class="py-16 bg-slate-50 border-t border-slate-200">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-red-600 font-black tracking-widest text-xs uppercase">EMERGENCY</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">비상 연락망</h2>
+                    <p class="text-sm text-slate-500 mt-2">위급 상황 시 아래 번호로 연락해 주시기 바랍니다.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden hover:border-amber-500 transition-colors">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-amber-500"></div>
+                        <div class="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-headset text-amber-600 text-2xl"></i>
+                        </div>
+                        <span class="text-xs text-slate-400 font-bold mb-1">정선중 및 투어메이커 연락망</span>
+                        <h4 class="font-bold text-slate-800 text-xl mb-2">인솔 및 진행 관리</h4>
+                        <p class="text-sm text-slate-600">인솔 책임자: 현장 안내 참고</p>
+                        <p class="text-sm text-slate-600 mt-1">여행사: 이재명 대표 <a href="tel:010-9443-7881" class="text-amber-600 font-bold">010-9443-7881</a></p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-center items-center text-center relative overflow-hidden hover:border-red-500 transition-colors">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-red-500"></div>
+                        <div class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-building-flag text-red-600 text-2xl"></i>
+                        </div>
+                        <span class="text-xs text-slate-400 font-bold mb-1">대만 현지 긴급 영사 보호</span>
+                        <h4 class="font-bold text-slate-800 text-xl mb-2">주타이베이 한국대표부</h4>
+                        <p class="text-sm text-slate-600">대표전화: +886-2-2758-8320</p>
+                        <p class="text-sm text-red-600 font-bold mt-1">대만 범죄(110) / 화재·구급(119)</p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 flex items-center justify-center gap-2">
+                        🚨 긴급상황 발생 시 대처방안
+                    </h2>
+                    <p class="text-slate-500 mt-2 text-sm md:text-base">안전사고 및 긴급 상황에 대비한 행동 요령을 반드시 숙지해 주세요.</p>
+                </div>
+
+                <div class="bg-[#fdf8f8] border border-[#f5e6e6] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row gap-8 items-start md:items-center max-w-4xl mx-auto shadow-sm">
+                    <div class="bg-[#c23b3b] w-20 h-20 rounded-2xl flex items-center justify-center shrink-0 shadow-md mx-auto md:mx-0">
+                        <i class="fa-solid fa-truck-medical text-white text-3xl"></i>
+                    </div>
+                    
+                    <div class="flex-1 w-full">
+                        <h3 class="text-xl font-bold text-[#8b2c2c] mb-1">투어메이커 안전 매뉴얼 (T-safe24)</h3>
+                        <p class="text-slate-700 text-sm mb-4 font-medium">사용자 실행형 긴급지원 시스템으로, 현장에서 즉각적으로 활용할 수 있는 안전 매뉴얼입니다.</p>
+                        
+                        <div class="bg-white border border-[#f0d8d8] rounded-xl p-4 mb-4 shadow-sm">
+                            <ul class="space-y-3 text-sm text-slate-700 font-medium">
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-location-dot text-[#c23b3b] w-4 text-center"></i> 위치 기반 긴급 지원 (인근 병원/경찰서 탐색)
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-comment-sms text-[#c23b3b] w-4 text-center"></i> 사용자 요청형 SOS 위치 전송
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <i class="fa-solid fa-share-nodes text-[#c23b3b] w-4 text-center"></i> 긴급 상황 대응용 위치 공유 시스템
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <p class="text-[11px] md:text-xs text-slate-500 mb-5">※ 본 시스템은 상시 자동 추적(관제)이 아닌, 필요 시 사용자의 실행으로 구동되는 안심 보조 도구입니다.</p>
+                        
+                        <a href="https://indadady.github.io/T-safe24" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#c23b3b] hover:bg-[#a62d2d] text-white text-sm font-bold py-3 px-6 rounded-lg transition-colors shadow-sm">
+                            안전 매뉴얼 확인하기 <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Video Curation Section -->
+        <section id="video" class="py-16 bg-slate-900">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10 text-white">
+                    <span class="inline-block bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold mb-3 border border-white/30">PREVIEW 영상</span>
+                    <h2 class="text-3xl font-bold">🎬 영상으로 미리 만나는 대만</h2>
+                    <p class="text-slate-400 text-sm mt-3">투어메이커가 엄선한 고화질 영상으로 대만의 매력과 분위기를 미리 확인하세요.</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div class="space-y-4">
+                        <div class="aspect-video rounded-3xl overflow-hidden shadow-2xl border border-slate-700 bg-black relative">
+                            <!-- controls=1 적용 원칙 -->
+                            <iframe class="w-full h-full absolute top-0 left-0" src="https://www.youtube-nocookie.com/embed/ZmTvNm1R0HI?controls=1" title="대만 홍보영상" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2 py-1 rounded-full mb-2 inline-block">Official</span>
+                            <p class="text-white font-bold text-lg">대만관광청 공식 홍보영상</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Info: Weather & Exchange Rate -->
+        <section id="smart-info" class="py-12 bg-blue-50 border-t border-blue-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <span class="text-blue-600 font-black tracking-widest text-xs uppercase">SMART DASHBOARD</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">대만 실시간 정보</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                    <!-- Weather Widget -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-sun text-blue-500 text-xl"></i> 타이베이 실시간 날씨 (7일 예보)
+                        </h3>
+                        <div id="weather-container" class="flex overflow-x-auto gap-3 pb-2 no-scrollbar mb-4">
+                            <!-- 로딩 스켈레톤 -->
+                            <div class="animate-pulse flex space-x-4 w-full h-24 bg-slate-100 rounded-xl"></div>
+                        </div>
+                        
+                        <!-- 옷차림 추천 -->
+                        <div class="mt-auto bg-blue-50/50 p-4 rounded-xl border border-blue-100 shadow-sm flex gap-3 items-start">
+                            <div class="text-2xl mt-0.5">🧥</div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-800 mb-1">현지 기후 및 실내 에어컨 반영 맞춤 옷차림</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    11월의 대만은 우리나라 초가을 날씨로 평균 20~25도입니다. 낮에는 반팔이나 얇은 긴팔이 좋으며, 아침저녁이나 <strong>에어컨이 강한 버스 및 실내</strong>를 대비해 <strong>가을용 겉옷(가디건/바람막이)</strong>을 꼭 챙겨주세요!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exchange Rate Widget -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-money-bill-transfer text-green-600 text-xl"></i> 실시간 체감 환율 & 5종 물가
+                            </h3>
+                        </div>
+                        
+                        <div id="exchange-container" class="mb-4">
+                            <p class="text-sm text-slate-500 animate-pulse">환율 정보를 불러오는 중...</p>
+                        </div>
+
+                        <!-- 환율 계산기 -->
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 mb-4 shadow-inner">
+                            <p class="text-xs font-bold text-slate-500 mb-2"><i class="fa-solid fa-calculator text-slate-400"></i> 빠른 경비 계산기</p>
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 relative">
+                                    <input type="number" id="calc-krw" class="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-sm text-right focus:outline-none focus:ring-1 focus:ring-green-500" placeholder="0" oninput="calcExchange('krw')">
+                                    <span class="absolute left-2 top-1.5 text-xs text-slate-400 font-bold">KRW ₩</span>
+                                </div>
+                                <i class="fa-solid fa-arrows-left-right text-slate-400 text-xs"></i>
+                                <div class="flex-1 relative">
+                                    <input type="number" id="calc-twd" class="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-sm text-right focus:outline-none focus:ring-1 focus:ring-green-500" placeholder="0" oninput="calcExchange('twd')">
+                                    <span class="absolute left-2 top-1.5 text-xs text-slate-400 font-bold">TWD $</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-4">
+                            <p class="text-xs text-slate-500 font-bold mb-3">📍 현지 직관적 물가 비교 (예상)</p>
+                            <div class="space-y-2" id="price-comparison">
+                                <!-- Price bars rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 원클릭 서바이벌 회화 Section -->
+        <section id="survival" class="py-12 bg-[#fff5f5] border-t border-[#ffe4e6]">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-8">
+                    <span class="text-pink-600 font-black tracking-widest text-xs uppercase">SURVIVAL CHINESE</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mt-2">원클릭 서바이벌 회화</h2>
+                    <p class="text-slate-600 text-sm mt-2">위급할 때, 식당에서, 쇼핑할 때! 원하는 문장을 클릭하여 현지인에게 보여주세요.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 px-2" id="phrase-grid">
+                    <!-- JS Generated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Checklist & Memo -->
+        <section id="check" class="py-16 bg-white border-t border-slate-100">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="text-amber-600 font-black tracking-widest text-xs uppercase">PREPARATION</span>
+                    <h2 class="text-3xl font-bold text-slate-800 mt-2">준비물 체크리스트 & 메모</h2>
+                    <p class="text-sm text-slate-500 mt-2">잊지 말고 꼭 챙기세요! (작성 내용은 스마트폰에 자동 저장됩니다)</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-amber-50 p-6 rounded-2xl border border-amber-100 shadow-sm">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-amber-900"><i class="fa-solid fa-check-double mr-2"></i>필수 준비물</h3>
+                            <button onclick="resetChecklist()" class="text-xs text-slate-500 underline hover:text-red-500 transition-colors bg-white px-2 py-1 rounded border border-slate-200 shadow-sm">[초기화]</button>
+                        </div>
+                        <div id="checklist-container" class="space-y-2 h-[300px] overflow-y-auto pr-2">
+                            <!-- JS Generated -->
+                        </div>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-2xl border border-yellow-100 shadow-sm flex flex-col">
+                        <h3 class="font-bold text-lg mb-4 text-yellow-800"><i class="fa-solid fa-pen-clip mr-2"></i>나만의 여행 메모장</h3>
+                        <textarea id="travel-memo" class="flex-1 w-full min-h-[300px] bg-white p-4 rounded-xl border border-yellow-200 text-slate-700 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner" placeholder="여권번호, 용돈 계획, 사야할 기념품 등을 자유롭게 적어두세요. 인터넷이 없어도 저장됩니다."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer & ESG Dashboard -->
+        <footer class="bg-[#f8f9fa] py-12 border-t border-slate-100 text-center relative overflow-hidden">
+            <!-- ESG Dashboard Element (고정 규칙) -->
+            <div class="container mx-auto px-4 mb-10 border-b border-slate-200 pb-10">
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-green-100 shadow-sm p-6 text-left">
+                    <h3 class="font-bold text-green-700 text-lg mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-leaf"></i> 투어메이커 ESG 실천 대시보드
+                    </h3>
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="bg-green-50 p-3 rounded-xl text-center border border-green-100">
+                            <i class="fa-solid fa-file-excel text-green-600 text-2xl mb-2"></i>
+                            <p class="text-xs font-bold text-slate-600">종이 절감</p>
+                            <p class="text-lg font-black text-green-800">8장<span class="text-xs font-normal">/1인</span></p>
+                        </div>
+                        <div class="bg-teal-50 p-3 rounded-xl text-center border border-teal-100">
+                            <i class="fa-solid fa-cloud text-teal-600 text-2xl mb-2"></i>
+                            <p class="text-xs font-bold text-slate-600">탄소 배출 감소</p>
+                            <p class="text-lg font-black text-teal-800">38g<span class="text-xs font-normal">/1인</span></p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-xl text-center border border-blue-100">
+                            <i class="fa-solid fa-droplet text-blue-600 text-2xl mb-2"></i>
+                            <p class="text-xs font-bold text-slate-600">물 절약</p>
+                            <p class="text-lg font-black text-blue-800">75L<span class="text-xs font-normal">/1인</span></p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed text-center">
+                        본 행사는 스마트 가이드북 도입을 통해 참여 인원 비례 약 <span class="font-bold text-green-700">3.5그루</span>의 나무를 심는 효과를 거두었으며, 디지털 전환(DX)을 통한 공공부문 에너지 절약 실천의 모범 사례입니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4">
+                <div class="mb-12">
+                    <a href="http://tourmaker.kr" target="_blank" class="inline-block border border-slate-300 rounded-2xl px-8 py-4 bg-white text-slate-700 font-bold hover:bg-slate-50 transition-all shadow-sm">
+                        👉 <span class="mr-2">투어메이커</span> 공식 홈페이지 바로가기
+                    </a>
+                </div>
+                
+                <p class="text-[12px] md:text-[13px] text-[#6c757d] font-normal mb-8 max-w-2xl mx-auto leading-relaxed text-center">
+                    [System Powered by TOURMAKER] 본 스마트 가이드북은 <strong>정선중학교</strong>의 기획과 투어메이커의 트래블 테크 기술 제휴로 제작되었습니다.
+                </p>
+                <p class="text-[10px] text-slate-400">&copy; 2026 Tourmaker Inc. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- Print-Only Area (A4 Optimized) -->
+    <!-- ========================================== -->
+    <div id="print-area" class="hidden print:block w-full bg-white text-black py-4">
+        <h1 class="text-2xl font-black text-center mb-6 pb-4 border-b-2 border-slate-800" style="font-family: 'Nanum Myeongjo', serif;">
+            ■ 정선중학교 대만 역사문화탐방 일정표
+        </h1>
+        
+        <div class="flex justify-between items-end mb-4 font-bold text-sm">
+            <div class="text-slate-800">
+                <p>일 정 : 2026.11.03(화) ~ 11.06(금) [3박 4일]</p>
+                <p class="mt-1">인 원 : 115명 (학생 106명, 교사 8명, 인솔 1명)</p>
+            </div>
+            <div class="text-right text-slate-800">
+                <p>투어메이커 비상연락망</p>
+                <p class="mt-1">이재명 대표 (010-9443-7881)</p>
+            </div>
+        </div>
+
+        <table class="w-full border-collapse border-2 border-slate-800 text-sm">
+            <thead>
+                <tr class="bg-slate-100 text-slate-800">
+                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">일차</th>
+                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">상세 일정</th>
+                    <th class="border border-slate-800 py-2 px-3 text-center font-bold">식사</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Day 1 -->
+                <tr>
+                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">1일차<br><span class="text-xs font-normal">(11.03)</span></td>
+                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
+                        <strong style="color: #004098">인천공항 출발 (OZ713 13:40) ✈️ 타오위안 도착 (15:45)</strong><br>
+                        ■ <strong>가이드 미팅 및 시내 이동</strong><br>
+                        ■ <strong>101 타워 전망대</strong> : 대만 최고의 랜드마크에서 타이베이 전경 조망<br>
+                        ■ <strong>라오허제 야시장</strong> : 대만의 분위기를 제대로 느낄 수 있는 대표 야시장 탐방<br>
+                        ■ 호텔 투숙 및 휴식 (이더 / 주도 호텔 또는 동급)
+                    </td>
+                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
+                        <div class="flex flex-col gap-1">
+                            <span>[조] 불포함</span>
+                            <span>[중] 기내식</span>
+                            <span>[석] 금품딤섬<br> <span class="text-[10px] text-slate-500">(현지식)</span></span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Day 2 -->
+                <tr>
+                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">2일차<br><span class="text-xs font-normal">(11.04)</span></td>
+                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
+                        ■ <strong>국립고궁박물관</strong> : 세계 4대 박물관, 중국의 보물창고 관람<br>
+                        ■ <strong>화산 1914 창의문화원구</strong> : 옛 양조장을 개조한 감각적 문화 체험 공간<br>
+                        ■ 단수이 이동 (약 40분 소요)<br>
+                        ■ <strong>홍마오청</strong> : 열강의 조계 시절 공관이었던 유럽 건축물<br>
+                        ■ <strong>단수이 거리 & 강변공원</strong> : 대왕카스테라/버블티 원조 거리 및 아름다운 항구 산책<br>
+                        ■ 타이베이 귀환 후 석식 및 호텔 휴식
+                    </td>
+                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
+                        <div class="flex flex-col gap-1">
+                            <span>[조] 호텔식</span>
+                            <span>[중] 현지식</span>
+                            <span>[석] 한식</span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Day 3 -->
+                <tr>
+                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">3일차<br><span class="text-xs font-normal">(11.05)</span></td>
+                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
+                        ■ <strong>야류(예류) 국립해양 지질공원</strong> : 풍화와 침식이 만들어낸 경이로운 자연 경관<br>
+                        ■ <strong>지우펀</strong> : 각종 영화와 드라마의 배경지로 유명한 홍등 거리<br>
+                        ■ <strong>스펀 기차마을</strong> : 명물 천등 소원 날리기 체험 (4인 1개 제공)<br>
+                        ■ <strong>서문정거리 (시먼딩)</strong> : 대만의 명동이라 불리는 젊음의 거리 탐방<br>
+                        ■ 석식 후 호텔 휴식
+                    </td>
+                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
+                        <div class="flex flex-col gap-1">
+                            <span>[조] 호텔식</span>
+                            <span>[중] 현지식</span>
+                            <span>[석] 삼겹살<br> <span class="text-[10px] text-slate-500">(무제한)</span></span>
+                        </div>
+                    </td>
+                </tr>
+                <!-- Day 4 -->
+                <tr>
+                    <td class="border border-slate-800 py-3 px-2 text-center align-top font-bold bg-slate-50">4일차<br><span class="text-xs font-normal">(11.06)</span></td>
+                    <td class="border border-slate-800 py-3 align-top leading-relaxed">
+                        ■ 호텔 조식 후 공항으로 이동 및 국제선 탑승 수속<br>
+                        <strong style="color: #004098">타오위안 출발 (OZ712 12:55) ✈️ 인천공항 도착 (16:30)</strong><br>
+                        ■ 전용버스로 학교 복귀 후 해산
+                    </td>
+                    <td class="border border-slate-800 py-3 px-2 text-xs text-slate-700 text-left" style="vertical-align: top;">
+                        <div class="flex flex-col gap-1">
+                            <span>[조] 호텔식</span>
+                            <span>[중] 기내식</span>
+                            <span>[석] 불포함</span>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="mt-4 text-xs text-right text-slate-600">
+            ※ 상기 일정은 항공기 연발착 및 현지 사정, 기상 상황 등에 따라 다소 변경될 수 있습니다.
+        </div>
+        
+        <div class="mt-12 flex justify-end">
+            <span class="text-slate-800 font-bold text-sm">[System Powered by TOURMAKER]</span>
+        </div>
+    </div>
+
+    <!-- 모달: 서바이벌 회화 -->
+    <div id="survival-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-8 text-center relative shadow-2xl">
+            <button onclick="closePhrase()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200 transition font-bold">&times;</button>
+            <div id="modal-emoji" class="text-6xl mb-4"></div>
+            <p id="modal-komean" class="text-slate-500 font-bold text-sm mb-1"></p>
+            <h3 id="modal-twtext" class="text-4xl font-black text-pink-600 mb-3 tracking-wider"></h3>
+            <p id="modal-kopron" class="text-slate-800 font-bold text-xl mb-6"></p>
+            <div class="bg-pink-50 border border-pink-100 rounded-xl p-3">
+                <p class="text-xs text-pink-600 font-bold"><i class="fa-solid fa-hand-holding-heart mr-1"></i> 현지인에게 이 화면을 보여주세요</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Hero & D-Day logic (분기 처리 규칙 반영)
+        (function initDdayAndHero() {
+            const startDateStr = '2026-11-03';
+            const endDateStr = '2026-11-06';
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const startDate = new Date(startDateStr);
+            const endDate = new Date(endDateStr);
+            
+            const diffStart = Math.ceil((startDate - today) / (1000*60*60*24));
+            const diffEnd = Math.ceil((endDate - today) / (1000*60*60*24));
+            
+            const badge = document.getElementById('d-day-badge');
+            const heroContent = document.getElementById('hero-content');
+            
+            if (diffStart > 0) {
+                badge.textContent = `D-${diffStart}`;
+                badge.className = 'bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm animate-pulse';
+            } else if (diffStart <= 0 && diffEnd >= 0) {
+                const currentDay = Math.abs(diffStart) + 1;
+                badge.textContent = `📍 ${currentDay}일차 진행중`;
+                badge.className = 'bg-red-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm animate-pulse';
+                
+                heroContent.innerHTML = `
+                    <span class="bg-amber-600/90 px-6 py-2 rounded-full text-lg md:text-xl font-bold mb-6 inline-block border border-white/20 shadow-lg tracking-wide">정선중학교 해외문화탐방</span>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg font-[Nanum Myeongjo] leading-tight">
+                        현재 <span class="text-yellow-400">정선중학교</span>의<br>${currentDay}일차 여정이 활기차게 진행되고 있습니다.
+                    </h1>
+                `;
+            } else {
+                badge.textContent = `🏁 여정 종료`;
+                badge.className = 'bg-slate-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm';
+                
+                heroContent.innerHTML = `
+                    <span class="bg-slate-600/90 px-6 py-2 rounded-full text-lg md:text-xl font-bold mb-6 inline-block border border-white/20 shadow-lg tracking-wide">정선중학교 해외문화탐방</span>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4 drop-shadow-lg font-[Nanum Myeongjo] leading-tight">
+                        모든 여정이 종료되었습니다.<br><span class="text-yellow-400">좋은 추억으로 오래 간직되길 바랍니다.</span>
+                    </h1>
+                `;
+            }
+            badge.classList.remove('hidden');
+        })();
+
+        // Fetch Weather Data (Open-Meteo 7일)
+        async function fetchWeather() {
+            const container = document.getElementById('weather-container');
+            
+            const renderWeatherUI = (times, codes, maxTemps, minTemps) => {
+                container.innerHTML = '';
+                const getWeatherIcon = (code) => {
+                    if (code <= 3) return '☀️/⛅';
+                    if (code <= 48) return '🌫️';
+                    if (code <= 67) return '🌧️';
+                    if (code <= 77) return '❄️';
+                    return '⛈️';
+                };
+
+                for (let i = 0; i < 7; i++) {
+                    const dateRaw = new Date(times[i]);
+                    const dateStr = `${dateRaw.getMonth()+1}/${dateRaw.getDate()}`;
+                    const dayStr = ['일','월','화','수','목','금','토'][dateRaw.getDay()];
+                    
+                    const icon = getWeatherIcon(codes[i]);
+                    const maxT = Math.round(maxTemps[i]);
+                    const minT = Math.round(minTemps[i]);
+
+                    container.innerHTML += `
+                        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-center min-w-[80px] shrink-0">
+                            <p class="text-xs text-slate-500 font-bold">${dateStr} (${dayStr})</p>
+                            <p class="text-2xl my-1">${icon}</p>
+                            <p class="text-xs font-bold"><span class="text-red-500">${maxT}°</span> <span class="text-slate-300">|</span> <span class="text-blue-500">${minT}°</span></p>
+                        </div>
+                    `;
+                }
+            };
+
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=25.0330&longitude=121.5654&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FTaipei');
+                if (!res.ok) throw new Error('API request failed');
+                
+                const data = await res.json();
+                if (data.error) throw new Error(data.reason);
+
+                renderWeatherUI(data.daily.time, data.daily.weather_code, data.daily.temperature_2m_max, data.daily.temperature_2m_min);
+            } catch (e) {
+                // 안전 폴백 (11월 대만 평균)
+                const mockTimes = [];
+                const mockCodes = [61, 3, 61, 63, 3, 2, 61]; 
+                const mockMax = [24, 25, 23, 22, 24, 25, 24];
+                const mockMin = [18, 19, 18, 17, 18, 19, 18];
+                
+                const today = new Date();
+                for(let i=0; i<7; i++) {
+                    const d = new Date(today);
+                    d.setDate(d.getDate() + i);
+                    mockTimes.push(d.toISOString().split('T')[0]);
+                }
+                renderWeatherUI(mockTimes, mockCodes, mockMax, mockMin);
+            }
+        }
+
+        // 환율 계산기 전역 설정
+        window.currentRate = 42.5; 
+
+        window.calcExchange = function(mode) {
+            const krwInput = document.getElementById('calc-krw');
+            const twdInput = document.getElementById('calc-twd');
+            
+            if (mode === 'krw') {
+                const krw = parseFloat(krwInput.value);
+                if (!isNaN(krw)) twdInput.value = (krw / window.currentRate).toFixed(0);
+                else twdInput.value = '';
+            } else {
+                const twd = parseFloat(twdInput.value);
+                if (!isNaN(twd)) krwInput.value = Math.round(twd * window.currentRate);
+                else krwInput.value = '';
+            }
+        };
+
+        // Fetch Exchange Rate (er-api) - 5종 비교 필수
+        async function fetchExchangeRate() {
+            const container = document.getElementById('exchange-container');
+            try {
+                const res = await fetch('https://open.er-api.com/v6/latest/USD');
+                const data = await res.json();
+                
+                const krwPerUsd = data.rates.KRW;
+                const twdPerUsd = data.rates.TWD;
+                const baseRate = krwPerUsd / twdPerUsd;
+                const appliedRate = baseRate * 1.015; // 송금 수수료 1.5% 반영
+                
+                window.currentRate = appliedRate; 
+
+                container.innerHTML = `
+                    <div class="flex items-end gap-2">
+                        <span class="text-3xl font-black text-slate-800">1 TWD</span>
+                        <span class="text-lg font-bold text-slate-400 mb-1">=</span>
+                        <span class="text-3xl font-black text-green-600">${appliedRate.toFixed(1)} 원</span>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-1">* 현지 송금 수수료(1.5%)를 반영한 실제 체감 환율입니다.</p>
+                `;
+
+                // 5종 물가 비교
+                const items = [
+                    { name: "스타벅스 아메리카노", twd: 100, icon: "☕" },
+                    { name: "편의점 생수 1병", twd: 25, icon: "💧" },
+                    { name: "대중교통(지하철) 1회", twd: 20, icon: "🚇" },
+                    { name: "쩐주나이차 (버블티)", twd: 60, icon: "🧋" },
+                    { name: "현지 망고빙수", twd: 200, icon: "🥭" }
+                ];
+
+                const priceContainer = document.getElementById('price-comparison');
+                priceContainer.innerHTML = items.map(item => {
+                    const krw = Math.round(item.twd * appliedRate).toLocaleString();
+                    return `
+                        <div class="flex justify-between items-center bg-slate-50 rounded p-2 text-sm border border-slate-100">
+                            <span class="font-medium text-slate-700">${item.icon} ${item.name}</span>
+                            <span class="font-bold text-slate-800">${item.twd}$ <span class="text-xs text-slate-400 font-normal">(약 ${krw}원)</span></span>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (e) {
+                container.innerHTML = '<p class="text-sm text-slate-500">환율 정보를 불러올 수 없습니다. (기본 환율 약 42.5원 적용됨)</p>';
+            }
+        }
+
+        // 원클릭 서바이벌 회화 로직
+        const survivalPhrases = [
+            { emoji: "🚽", mean: "화장실 어딨어요?", pron: "시서우젠 짜이나리?", tw: "洗手間在哪裡?" },
+            { emoji: "💰", mean: "이거 얼마예요?", pron: "쩌거 뚜어사오 첸?", tw: "這個多少錢?" },
+            { emoji: "🌿", mean: "고수 빼주세요", pron: "부야오 시앙차이", tw: "不要香菜" },
+            { emoji: "💳", mean: "계산할게요", pron: "마이단", tw: "買單" },
+            { emoji: "🧾", mean: "영수증 주세요", pron: "칭 게이워 서우쥐", tw: "請給我收據" },
+            { emoji: "💧", mean: "물 좀 주세요", pron: "칭 게이워 쉐이", tw: "請給我水" },
+            { emoji: "🛍️", mean: "포장해 주세요", pron: "와이따이", tw: "外帶" },
+            { emoji: "😰", mean: "너무 비싸요", pron: "타이 꿰이 러", tw: "太貴了" },
+            { emoji: "🙏", mean: "감사합니다", pron: "셰셰", tw: "謝謝" }
+        ];
+
+        function renderPhrases() {
+            const grid = document.getElementById('phrase-grid');
+            grid.innerHTML = survivalPhrases.map((p, idx) => `
+                <button onclick="showPhrase(${idx})" class="bg-white border border-pink-100 p-4 rounded-2xl shadow-sm hover:shadow-md hover:border-pink-300 transition flex flex-col items-center justify-center gap-2 active:scale-95">
+                    <span class="text-3xl">${p.emoji}</span>
+                    <span class="text-[13px] font-bold text-slate-700">${p.mean}</span>
+                </button>
+            `).join('');
+        }
+
+        window.showPhrase = function(idx) {
+            const p = survivalPhrases[idx];
+            document.getElementById('modal-emoji').textContent = p.emoji;
+            document.getElementById('modal-komean').textContent = p.mean;
+            document.getElementById('modal-twtext').textContent = p.tw;
+            document.getElementById('modal-kopron').textContent = p.pron;
+            
+            const modal = document.getElementById('survival-modal');
+            modal.classList.remove('hidden', 'modal-leave');
+            modal.classList.add('modal-enter');
+        };
+
+        window.closePhrase = function() {
+            const modal = document.getElementById('survival-modal');
+            modal.classList.remove('modal-enter');
+            modal.classList.add('modal-leave');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        };
+        renderPhrases();
+
+        // Schedule Tab Logic
+        window.openScheduleTab = function(evt, tabId){
+            document.querySelectorAll('.tab-content-schedule').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn-schedule').forEach(btn => {
+                btn.classList.remove('active','bg-amber-600','text-white','border-amber-600','shadow-md');
+                btn.classList.add('bg-white','text-slate-500','border-slate-200');
+            });
+            document.getElementById('sched-' + tabId)?.classList.remove('hidden');
+            if(evt) {
+                evt.currentTarget.classList.add('active','bg-amber-600','text-white','border-amber-600','shadow-md');
+                evt.currentTarget.classList.remove('bg-white','text-slate-500','border-slate-200');
+            }
+        }
+
+        window.shareLink = function(){
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ 
+                    title: '[정선중] 대만 역사문화탐방 가이드', 
+                    text: '정선중학교 대만 일정 및 준비물 안내입니다.',
+                    url: url 
+                }).catch(()=>{});
+            } else {
+                navigator.clipboard?.writeText(url).then(()=>alert('가이드북 링크가 복사되었습니다. 공유해주세요.'));
+            }
+        }
+
+        // Checklist & Memo Logic
+        const CHECK_KEY = 'jeongseon_taiwan_checklist_v1'; 
+        const CHECK_ITEMS = [
+            '여권 (유효기간 6개월 이상)', '돼지코 (110V 전원 변환 어댑터 11자형 필수)', '휴대용 우산 / 우비',
+            '개인 상비약 (멀미약, 소화제, 밴드)', '여벌 옷 (초가을 날씨 대비)', '얇은 겉옷 (냉방이 강한 실내 및 버스용)',
+            '대만달러(TWD) 환전 필수', '걷기 편한 운동화', '보조배터리 (수하물 금지, 기내 반입 필수)'
+        ];
+
+        function renderChecklist(){
+            const container = document.getElementById('checklist-container');
+            if(!container) return;
+            const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+            container.innerHTML = CHECK_ITEMS.map((label, idx) => {
+                const id = `chk_tw_${idx}`;
+                const checked = saved[id] ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-3 bg-white border border-amber-50 rounded-xl px-4 py-3 cursor-pointer hover:bg-amber-50 transition shadow-sm">
+                        <input type="checkbox" id="${id}" ${checked} class="h-5 w-5 text-amber-600 rounded focus:ring-amber-500 border-slate-300">
+                        <span class="text-sm font-medium text-slate-700">${label}</span>
+                    </label>
+                `;
+            }).join('');
+
+            container.querySelectorAll('input[type=checkbox]').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const currentSaved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+                    currentSaved[cb.id] = cb.checked;
+                    localStorage.setItem(CHECK_KEY, JSON.stringify(currentSaved));
+                });
+            });
+        }
+        window.resetChecklist = function(){
+            if(confirm('체크리스트를 초기화하시겠습니까?')){
+                localStorage.removeItem(CHECK_KEY);
+                renderChecklist();
+            }
+        }
+        renderChecklist();
+
+        (function(){
+            const memo = document.getElementById('travel-memo');
+            if(!memo) return;
+            const KEY = 'jeongseon_taiwan_memo_v1'; 
+            memo.value = localStorage.getItem(KEY) || '';
+            memo.addEventListener('input', () => { localStorage.setItem(KEY, memo.value); });
+        })();
+
+        // 🗺️ Map Route & Layer Logic [지도 UI 5대 원칙 엄격 적용]
+        let map;
+        let mapLayerGroup = null; // 원칙 4. LayerGroup 적용
+
+        const spots = {
+            tpe: { coords: [25.0797, 121.2342], title: "타오위안 공항", color: "#64748b", icon: "✈️", isSub: false },
+            taipei_101: { coords: [25.0330, 121.5654], title: "101 타워", color: "#2563eb", icon: "🏙️", isSub: false },
+            jinpin: { coords: [25.0542, 121.5229], title: "금품딤섬 (1일차 석식)", color: "#f59e0b", icon: "🥟", isSub: true },
+            raohe: { coords: [25.0507, 121.5775], title: "라오허제 야시장", color: "#e11d48", icon: "🌙", isSub: false },
+            hotel: { coords: [25.0450, 121.5300], title: "호텔 (타이베이 시내)", color: "#1e293b", icon: "🏨", isSub: false },
+
+            museum: { coords: [25.1024, 121.5485], title: "국립고궁박물관", color: "#0d9488", icon: "🏺", isSub: false },
+            huashan: { coords: [25.0441, 121.5294], title: "화산 1914", color: "#ec4899", icon: "🎨", isSub: false },
+            tamsui: { coords: [25.1753, 121.4332], title: "단수이 (홍마오청/라오제)", color: "#2563eb", icon: "🌅", isSub: false },
+
+            yehliu: { coords: [25.2064, 121.6903], title: "예류 지질공원", color: "#0d9488", icon: "🗿", isSub: false },
+            jiufen: { coords: [25.1099, 121.8451], title: "지우펀", color: "#d97706", icon: "🏮", isSub: false },
+            shifen: { coords: [25.0409, 121.7766], title: "스펀 (천등)", color: "#dc2626", icon: "🙏", isSub: false },
+            ximending: { coords: [25.0432, 121.5074], title: "서문정거리", color: "#1d4ed8", icon: "🛍️", isSub: false }
+        };
+
+        const routes = {
+            all: {
+                points: ['tpe', 'taipei_101', 'jinpin', 'raohe', 'hotel', 'museum', 'huashan', 'tamsui', 'yehliu', 'jiufen', 'shifen', 'ximending'],
+                lines: [
+                    { latlngs: [spots.tpe.coords, spots.taipei_101.coords, spots.jinpin.coords, spots.raohe.coords, spots.hotel.coords], color: '#2563eb', dash: '' },
+                    { latlngs: [spots.hotel.coords, spots.museum.coords, spots.huashan.coords, spots.tamsui.coords, spots.hotel.coords], color: '#0d9488', dash: '' },
+                    { latlngs: [spots.hotel.coords, spots.yehliu.coords, spots.jiufen.coords, spots.shifen.coords, spots.ximending.coords, spots.hotel.coords], color: '#d97706', dash: '' }
+                ]
+            },
+            day1: {
+                points: ['tpe', 'taipei_101', 'jinpin', 'raohe', 'hotel'],
+                lines: [
+                    { latlngs: [spots.tpe.coords, spots.taipei_101.coords, spots.jinpin.coords, spots.raohe.coords, spots.hotel.coords], color: '#2563eb', dash: '' }
+                ]
+            },
+            day2: {
+                points: ['hotel', 'museum', 'huashan', 'tamsui', 'hotel'],
+                lines: [
+                    { latlngs: [spots.hotel.coords, spots.museum.coords, spots.huashan.coords, spots.tamsui.coords, spots.hotel.coords], color: '#0d9488', dash: '' }
+                ]
+            },
+            day3: {
+                points: ['hotel', 'yehliu', 'jiufen', 'shifen', 'ximending', 'hotel'],
+                lines: [
+                    { latlngs: [spots.hotel.coords, spots.yehliu.coords, spots.jiufen.coords, spots.shifen.coords, spots.ximending.coords, spots.hotel.coords], color: '#d97706', dash: '' }
+                ]
+            },
+            day4: {
+                points: ['hotel', 'tpe'],
+                lines: [{ latlngs: [spots.hotel.coords, spots.tpe.coords], color: '#16a34a', dash: '5,5' }]
+            }
+        };
+
+        function drawMap(routeKey) {
+            if (!map) return;
+            
+            // 원칙 4: 탭 전환 시 layerGroup.clearLayers() 선행 필수
+            if (mapLayerGroup) {
+                mapLayerGroup.clearLayers();
+            } else {
+                mapLayerGroup = L.layerGroup().addTo(map);
+            }
+
+            const routeData = routes[routeKey];
+            let currentBounds = L.latLngBounds();
+
+            // 마커 배치
+            routeData.points.forEach((key, idx) => {
+                const spot = spots[key];
+                const size = spot.isSub ? 22 : 28;
+                const fontSize = spot.isSub ? 10 : 12;
+                
+                // 원칙 1: 마커에 CSS popIn 애니메이션 삽입 (animation-delay 곱연산)
+                const icon = L.divIcon({
+                    className: 'custom-icon',
+                    html: `<div style="background-color:${spot.color}; width:${size}px; height:${size}px; border-radius:50%; border:2px solid white; color:white; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:${fontSize}px; animation: popIn 0.5s forwards; animation-delay: ${idx * 0.5}s;">${spot.icon}</div>`,
+                    iconSize: [size, size]
+                });
+                
+                // 원칙 5: 핀셋엔 이모지만, 이름은 bindTooltip 처리
+                const marker = L.marker(spot.coords, {icon: icon})
+                    .bindTooltip(`<b>${spot.title}</b>`, { direction: 'top', offset: [0, -(size/2)] });
+                
+                mapLayerGroup.addLayer(marker);
+                currentBounds.extend(spot.coords);
+            });
+
+            // 지도 영역 맞춤
+            map.fitBounds(currentBounds, { padding: [50, 50], maxZoom: 13 });
+
+            // 원칙 2 & 3: 안정화(setTimeout 300ms) 후 선 긋기 애니메이션 실행
+            setTimeout(() => {
+                routeData.lines.forEach((lineDef) => {
+                    const polyline = L.polyline(lineDef.latlngs, {
+                        color: lineDef.color,
+                        weight: 4,
+                        opacity: 0.8,
+                        dashArray: lineDef.dash
+                    }).addTo(mapLayerGroup);
+
+                    if (lineDef.dash === '') {
+                        const path = polyline.getElement();
+                        if (path) {
+                            const length = path.getTotalLength();
+                            path.style.transition = 'none';
+                            path.style.strokeDasharray = length + ' ' + length;
+                            path.style.strokeDashoffset = length;
+                            path.getBoundingClientRect(); // 강제 리플로우
+
+                            path.style.transition = 'stroke-dashoffset 2s ease-in-out';
+                            path.style.strokeDashoffset = '0';
+                            
+                            // 완료 후 스타일 초기화
+                            setTimeout(() => {
+                                path.style.transition = '';
+                                path.style.strokeDasharray = '';
+                                path.style.strokeDashoffset = '';
+                            }, 2000);
+                        }
+                    }
+                });
+            }, 300);
+        }
+
+        window.changeMapRoute = function(dayKey) {
+            document.querySelectorAll('.map-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-slate-800', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            const clickedBtn = document.querySelector(`.map-btn[onclick="changeMapRoute('${dayKey}')"]`);
+            if(clickedBtn){
+                clickedBtn.classList.add('active', 'bg-slate-800', 'text-white', 'shadow-md');
+                clickedBtn.classList.remove('bg-white', 'text-slate-600');
+            }
+            drawMap(dayKey);
+        }
+
+        let mapInited = false;
+        function initMap(){
+            if(mapInited || !window.L) return;
+            mapInited = true;
+            
+            map = L.map('map', { scrollWheelZoom:false });
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                maxZoom: 19
+            }).addTo(map);
+
+            drawMap('all');
+        }
+
+        // Lazy load map & widgets
+        const io = new IntersectionObserver((entries)=>{
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    if (entry.target.id === 'map-section') initMap();
+                    if (entry.target.id === 'smart-info') {
+                        fetchWeather();
+                        fetchExchangeRate();
+                    }
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        io.observe(document.getElementById('map-section'));
+        io.observe(document.getElementById('smart-info'));
+
+        // 제안서 발표용: 부드러운 스크롤 및 현재 메뉴 하이라이트 (ScrollSpy) 기능 추가
+        (function initPresentationNav() {
+            const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+            const sections = document.querySelectorAll('section');
+            const header = document.querySelector('header');
+            const navContainer = document.querySelector('.overflow-x-auto');
+            let lastActive = '';
+
+            // 1. 메뉴 클릭 시 상단 헤더에 가려지지 않게 정확한 위치로 부드럽게 스크롤
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        const headerOffset = header.offsetHeight;
+                        const elementPosition = targetSection.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset - 10;
+
+                        window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+                    }
+                });
+            });
+
+            // 2. 스크롤 위치에 따라 현재 메뉴 라이브 활성화 (ScrollSpy)
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollY = window.scrollY;
+                const headerHeight = header.offsetHeight;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - headerHeight - 150;
+                    const sectionHeight = section.offsetHeight;
+                    // 현재 스크롤 위치가 섹션 영역 안에 있는지 확인
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                // 섹션이 변경되었을 때만 메뉴 스타일 업데이트 (프레젠테이션 환경 렌더링 성능 최적화)
+                if (current !== lastActive) {
+                    lastActive = current;
+                    navLinks.forEach(link => {
+                        // 비활성 상태 스타일 초기화
+                        link.classList.remove('bg-slate-100', 'shadow-sm', 'scale-105', 'border', 'border-slate-200');
+                        
+                        // 활성 상태 (현재 보고 있는 영역) 스타일 강조
+                        if (link.getAttribute('href') === `#${current}`) {
+                            link.classList.add('bg-slate-100', 'shadow-sm', 'scale-105', 'border', 'border-slate-200');
+                            
+                            // 스크롤 가능한 메뉴(모바일/작은 화면)일 경우, 활성화된 메뉴를 시야각 중앙으로 자동 이동
+                            if (navContainer) {
+                                const scrollLeft = link.offsetLeft - (navContainer.offsetWidth / 2) + (link.offsetWidth / 2);
+                                navContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // 페이지 초기 로드 시 첫 번째 메뉴 동기화
+            window.dispatchEvent(new Event('scroll'));
+        })();
+    </script>
+</body>
+</html>
